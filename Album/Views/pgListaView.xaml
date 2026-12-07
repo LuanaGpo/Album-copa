@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Album.Views.pgListaView"
+             Title="Lista de Figurinhas"
+             BackgroundColor="#0A1128">
+
+    <StackLayout Padding="10">
+        <StackLayout Margin="0,0,0,10">
+            <Label Text="Buscar Jogador:" TextColor="White"/>
+            <Entry x:Name="txtBusca" BackgroundColor="White" TextColor="Black" TextChanged="Filtro_Alterado"/>
+
+            <StackLayout Orientation="Horizontal" Padding="5">
+                <Label Text="Obtidas:" TextColor="White" VerticalOptions="Center"/>
+                <Switch x:Name="swFiltroObtido" Toggled="Filtro_Alterado"/>
+
+                <Label Text="Desejadas:" TextColor="White" VerticalOptions="Center" Margin="20,0,0,0"/>
+                <Switch x:Name="swFiltroDesejado" Toggled="Filtro_Alterado"/>
+            </StackLayout>
+        </StackLayout>
+
+        <ListView x:Name="lsvRegistros" HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Frame CornerRadius="8" Padding="10" Margin="5" BackgroundColor="White">
+                            <StackLayout Orientation="Horizontal">
+                                <StackLayout HorizontalOptions="Fill" Padding="10">
+                                    <Image Source="{Binding DirImagem}" HeightRequest="50" WidthRequest="50" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </StackLayout>
+                                <StackLayout HorizontalOptions="FillAndExpand">
+                                    <Label Text="{Binding NomeJogador}" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                                    <Label Text="{Binding Selecao}" TextColor="DarkGray" FontAttributes="Bold"/>
+                                    <Label Text="{Binding TipoFigurinha}" TextColor="#0A1128"/>
+                                </StackLayout>
+
+                                <StackLayout HorizontalOptions="End" Padding="5" Orientation="Horizontal" Spacing="8" VerticalOptions="Center">
+
+                                    <Image Source="icon_check.png" WidthRequest="25" HeightRequest="25">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="tapCheck_Tapped" CommandParameter="{Binding .}"/>
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <Image Source="icon_heart.png" WidthRequest="25" HeightRequest="25">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="tapCoracao_Tapped" CommandParameter="{Binding .}"/>
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <Image Source="icon_eye.png" WidthRequest="25" HeightRequest="25">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="tapVisualizar_Tapped" CommandParameter="{Binding .}"/>
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <Image Source="icon_trash.png" WidthRequest="25" HeightRequest="25">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="tapDeletar_Tapped" CommandParameter="{Binding .}"/>
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </StackLayout>
+                            </StackLayout>
+                        </Frame>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>

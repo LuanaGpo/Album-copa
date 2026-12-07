@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Album/Album.csproj" />
+  <Properties Name="Visual Studio">
+    <Property Name="OpenWith" Value="Visual Studio Version 18" />
+  </Properties>
+</Solution>

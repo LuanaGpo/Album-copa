@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Album.Views.pgVisualizarFigurinhaView"
+             Title="Detalhes da Figurinha"
+             BackgroundColor="#0A1128">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <Image x:Name="imgCadastro" HeightRequest="200" HorizontalOptions="Center"/>
+
+            <Frame BackgroundColor="White" CornerRadius="10" Padding="15">
+                <StackLayout Spacing="5">
+                    <Label Text="Jogador:" TextColor="DarkGray" FontSize="12"/>
+                    <Label x:Name="lblNome" FontSize="20" TextColor="Black" FontAttributes="Bold"/>
+
+                    <Label Text="Seleção:" TextColor="DarkGray" FontSize="12" Margin="0,10,0,0"/>
+                    <Label x:Name="lblSelecao" FontSize="16" TextColor="Black" FontAttributes="Bold"/>
+
+                    <Label Text="Tipo:" TextColor="DarkGray" FontSize="12" Margin="0,10,0,0"/>
+                    <Label x:Name="lblTipo" FontSize="16" TextColor="Black" FontAttributes="Bold"/>
+                </StackLayout>
+            </Frame>
+
+            <StackLayout Padding="15" BackgroundColor="#1E293B">
+                <Label Text="Alterar Status da Figurinha" TextColor="White" FontAttributes="Bold" Margin="0,0,0,10"/>
+
+                <StackLayout Orientation="Horizontal" Margin="0,5">
+                    <Label Text="Figurinha Obtida?" TextColor="White" VerticalOptions="Center"/>
+                    <Switch x:Name="swObtido" HorizontalOptions="EndAndExpand"/>
+                </StackLayout>
+
+                <StackLayout Orientation="Horizontal" Margin="0,5">
+                    <Label Text="Na Lista de Desejos?" TextColor="White" VerticalOptions="Center"/>
+                    <Switch x:Name="swDesejado" HorizontalOptions="EndAndExpand"/>
+                </StackLayout>
+            </StackLayout>
+
+            <Button Text="Salvar Alteração de Status"
+                    Clicked="btnSalvarAlteracoes_Clicked"
+                    BackgroundColor="#D90429" TextColor="White" FontAttributes="Bold" Padding="10"/>
+
+            <Button Text="Excluir Figurinha"
+                    Clicked="btnExcluir_Clicked"
+                    BackgroundColor="Transparent" BorderColor="#D90429" BorderWidth="2" TextColor="#D90429" FontAttributes="Bold" Padding="10"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

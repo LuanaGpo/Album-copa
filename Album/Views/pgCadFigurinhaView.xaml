@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Album.Views.pgCadFigurinhaView"
+             Title="Cadastrar Figurinha"
+             BackgroundColor="#0A1128">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="10">
+            <Label Text="Nome do Jogador *" TextColor="White" FontAttributes="Bold"/>
+            <Entry x:Name="txtNome" BackgroundColor="White" TextColor="Black" Placeholder="Ex: Neymar Jr"/>
+
+            <Label Text="Seleção *" TextColor="White" FontAttributes="Bold"/>
+            <Entry x:Name="txtSelecao" BackgroundColor="White" TextColor="Black" Placeholder="Ex: Brasil"/>
+
+            <Label Text="Tipo da Figurinha *" TextColor="White" FontAttributes="Bold"/>
+            <Picker x:Name="pckTipo" BackgroundColor="White" TextColor="Black" TitleColor="DimGray" Title="Selecione o tipo">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Comum</x:String>
+                        <x:String>Especial</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <StackLayout Orientation="Horizontal" Margin="0,10">
+                <Label Text="Já Obtido?" TextColor="White" VerticalOptions="Center" FontAttributes="Bold"/>
+                <Switch x:Name="swObtido" HorizontalOptions="EndAndExpand"/>
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal" Margin="0,10">
+                <Label Text="Marcar como Desejado?" TextColor="White" VerticalOptions="Center" FontAttributes="Bold"/>
+                <Switch x:Name="swDesejado" HorizontalOptions="EndAndExpand"/>
+            </StackLayout>
+
+            <Button Text="Selecionar Foto *" Clicked="btnFoto_Clicked" BackgroundColor="#1E293B" TextColor="White"/>
+            <Image x:Name="imgPreview" HeightRequest="150" HorizontalOptions="Center" Margin="0,10"/>
+
+            <Button Text="Salvar Figurinha" Clicked="btnSalvar_Clicked" BackgroundColor="#D90429" TextColor="White" FontAttributes="Bold" Margin="0,20,0,0"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
